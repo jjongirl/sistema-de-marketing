@@ -1495,6 +1495,7 @@ textarea.form-control{resize:vertical;min-height:80px}
 <link rel="stylesheet" href="captacao.css">
 <link rel="stylesheet" href="caderno.css">
 <link rel="stylesheet" href="verba.css">
+<link rel="stylesheet" href="protocolos.css">
 <link rel="stylesheet" href="campanhas.css">
 <link rel="stylesheet" href="biblioteca.css">
 <link rel="stylesheet" href="avisos.css">
@@ -1505,6 +1506,8 @@ textarea.form-control{resize:vertical;min-height:80px}
 <script src="captacao.js"></script>
 <script src="caderno.js"></script>
 <script src="verba.js"></script>
+<script src="protocolos-dados.js"></script>
+<script src="protocolos.js"></script>
 <script src="campanhas.js"></script>
 <script src="biblioteca.js"></script>
 <script src="avisos-regras.js"></script>
@@ -1577,6 +1580,7 @@ textarea.form-control{resize:vertical;min-height:80px}
     <div class="nav-item" onclick="navigate('pauta')"><i class="fa-solid fa-rotate"></i>Pauta Operacional</div>
     <div class="nav-item" onclick="navigate('editorial')"><i class="fa-solid fa-calendar-check"></i>Calendário Editorial</div>
     <div class="nav-item" onclick="navigate('verba')"><i class="fa-solid fa-wallet"></i>Verba</div>
+    <div class="nav-item" onclick="navigate('protocolos')"><i class="fa-solid fa-file-signature"></i>Protocolos</div>
     <div class="nav-item" onclick="navigate('cobranca')"><i class="fa-solid fa-bell-concierge"></i>Outros Setores<span class="nav-badge" id="badge-cobranca">0</span></div>
     <div class="nav-item" onclick="navigate('insights')"><i class="fa-solid fa-lightbulb"></i>Insights & Ref.</div>
     <div class="nav-item" onclick="navigate('registro')"><i class="fa-solid fa-clock-rotate-left"></i>Registro</div>
@@ -1758,6 +1762,11 @@ textarea.form-control{resize:vertical;min-height:80px}
        VERBA (verba.js monta o conteúdo)
   ============================== -->
   <section class="page-content" id="page-verba"></section>
+
+  <!-- ==============================
+       PROTOCOLOS (protocolos.js monta o conteúdo)
+  ============================== -->
+  <section class="page-content" id="page-protocolos"></section>
 
   <!-- BIBLIOTECA DA MARCA (biblioteca.js monta o conteúdo) -->
   <section class="page-content" id="page-biblioteca"></section>
@@ -3355,7 +3364,7 @@ const DB = {
   insights: [], approvals: [], pautas: [], pautaHistory: [], audit: [],
   edDescartes: [], edAlertasOcultos: [],
   cobrancas: [], cobrancaHistory: [],
-  captacoes: [], verba: [], biblioteca: [],
+  captacoes: [], verba: [], biblioteca: [], protClientes: [],
   activity: [], notifications: [],
   settings: { theme: 'dark', category: 'all' }
 };
@@ -3651,7 +3660,7 @@ function initFirebaseListeners() {
     'tasks','projects','metas','pending','insights',
     'approvals','pautas','pautaHistory',
     'cobrancas','cobrancaHistory','activity','notifications',
-    'edDescartes','edAlertasOcultos','captacoes','verba','biblioteca'
+    'edDescartes','edAlertasOcultos','captacoes','verba','biblioteca','protClientes'
   ];
 
   // Lê a coleção inteira e ordena aqui no navegador.
@@ -3835,6 +3844,7 @@ const pageLabels = {
   gerador:'Estúdios de Criação / Gerador de Prompts',
   captacao:'Captação / Agenda de gravações',
   verba:'Verba / Controle de despesas',
+  protocolos:'Protocolos / Entrega e aniversário',
   biblioteca:'Estúdios de Criação / Biblioteca da marca',
   tarefas:'Tarefas / Kanban',
   calendario:'Calendário',
@@ -3876,6 +3886,7 @@ function renderPage(p) {
     perfil:()=>{ if(typeof window.renderPerfil==='function') window.renderPerfil(); },
     captacao:()=>{ if(window.CP) window.CP.render(); },
     verba:()=>{ if(window.VB) window.VB.render(); },
+    protocolos:()=>{ if(window.PC) window.PC.render(); },
     biblioteca:()=>{ if(window.BB) window.BB.render(); }
   };
   if (fns[p]) fns[p]();
@@ -7651,7 +7662,8 @@ const AUDIT_ABAS={
   edAlertasOcultos:'Calendário Editorial',
   captacoes:'Captação',
   verba:'Verba',
-  biblioteca:'Biblioteca da marca'
+  biblioteca:'Biblioteca da marca',
+  protClientes:'Protocolos'
 };
 const AUDIT_IGNORAR=new Set([
   '__createdAt','__updatedAt','__createdBy','__updatedBy',

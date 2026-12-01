@@ -1,0 +1,37 @@
+# Atualização: aba Protocolos
+
+Nova aba **Protocolos** no menu lateral (logo abaixo de Verba), com dois modelos:
+
+- **Aniversário**: lista os aniversariantes por mês (vem da planilha "Aniversário clientes Impresul"). Clique no cliente e o protocolo já sai preenchido com agência, nome, endereço e material.
+- **Entrega**: o mesmo recibo do `PROTOCOLO.html` (À, A/c, Endereço, Boletim nº, Data e assinatura).
+
+Os dois saem em A4 deitado, com o protocolo na metade esquerda e o **logo da Impresul sempre**.
+
+## Arquivos
+
+| Arquivo | O que é |
+|---|---|
+| `index.html` | **alterado**: item no menu, página nova, coleção `protClientes` |
+| `protocolos.js` / `protocolos.css` | **novo**: a aba inteira |
+| `protocolos-dados.js` | **novo**: a planilha (397 clientes) e o logo da Impresul embutido |
+
+Não precisa mexer no `firestore.rules`: a coleção nova já fica liberada para a equipe pela regra que existe.
+
+## Como subir
+
+Igual às outras vezes: no GitHub, **Add file → Upload files**, arraste estes arquivos, confirme a substituição do `index.html` e faça o **Commit**. A Vercel publica sozinha. Se aparecer a versão antiga, use **Ctrl + F5**.
+
+## Primeira vez que abrir a aba
+
+A lista começa vazia. Clique em **Carregar planilha de aniversários**: os 397 clientes vão para o Firebase e aparecem para todo mundo da equipe. Só precisa fazer isso **uma vez**. Se alguém clicar de novo, nada é duplicado.
+
+## Como usar
+
+1. Escolha **Aniversário** ou **Entrega** no topo.
+2. Clique nos clientes: cada clique coloca o protocolo na fila da direita. Clicando de novo, ele sai da fila. **Todos na fila** pega a lista inteira do mês.
+3. Na fila, dá para mudar qualquer campo daquele protocolo (o Boletim nº, por exemplo). Isso **não altera o cadastro**.
+4. Para mudar o cadastro do cliente, use o lápis ✎ na lista. **Novo cliente** cadastra alguém que não está na planilha (o aniversário é opcional, então serve também para clientes só de entrega).
+5. **Imprimir** sai uma folha por protocolo. **Baixar PDF** gera um PDF com todos.
+6. Depois de imprimir ou baixar, o cliente ganha o selo **✓ gerado** no ano e entra na contagem de "Protocolos gerados".
+
+**Protocolo em branco** abre um protocolo vazio para preencher à mão.
