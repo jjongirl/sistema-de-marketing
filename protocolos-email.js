@@ -39,7 +39,8 @@
 
   // estado da janela
   var st = null;          // { modo, itens:[{c,email,marcado,feito}], atual, aoMandar }
-  var imgData = null;     // imagens do modelo original em data: (para colar com as imagens dentro)
+  // imagens do modelo original em data: (vêm de protocolos-email-imagens.js; vão dentro do e-mail)
+  var imgData = (window.PC_EMAIL_IMG && window.PC_EMAIL_IMG.gif) ? window.PC_EMAIL_IMG : null;
 
   // ---------- utilidades ----------
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -68,8 +69,8 @@
       });
     })).then(function (d) { imgData = { gif: d[0], logo: d[1] }; }).catch(function () {});
   }
-  function srcImgs(paraColar) {
-    if (paraColar && imgData) return imgData;
+  function srcImgs() {
+    if (imgData) return imgData;
     return { gif: urlAbs(IMG.gif), logo: urlAbs(IMG.logo) };
   }
 
@@ -144,7 +145,7 @@
     if (!m) {
       var d = { nome: v.nome };
       CAMPOS_TEXTO.forEach(function (c) { d[c[0]] = trocarVars($('pce_' + c[0]).value.trim() || PADRAO[c[0]], v); });
-      var corpo = corpoOriginal(d, srcImgs(paraColar));
+      var corpo = corpoOriginal(d, srcImgs());
       return { doc: docOriginal(corpo), corpo: corpo, texto: textoDoHtml(corpo) };
     }
     var html = trocarVars(m.html, v, true);

@@ -67,3 +67,8 @@ Nos modelos novos, escreva **{{nome}}** onde entra o primeiro nome do cliente. T
 | `protocolos-email.js` | **novo** |
 | `email/aniversario-assoprando.gif` e `email/logo-impresul-email.png` | **novos**: imagens do modelo original, dentro de uma pasta `email` |
 | `api/send-email.js` | **alterado**: o envio direto agora coloca as imagens dentro do e-mail |
+
+## Correção: imagens do e-mail
+
+As imagens do modelo original agora ficam dentro do arquivo `protocolos-email-imagens.js` (novo). Assim o e-mail sempre sai com elas, sem depender da pasta `email` nem de esperar carregar.
+Arquivos: `index.html` (alterado), `protocolos-email.js` (alterado), `protocolos-email-imagens.js` (novo) e `api/send-email.js`.
