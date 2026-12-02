@@ -17,7 +17,7 @@
    • Imprimir (direto) ou baixar PDF (jsPDF, carregado na hora).
    Tudo dentro de window.PC.
 ============================================================ */
-/* global DB, genId, firebaseCreate, firebaseDelete, authNome, openModal, closeModal, showToast, save, fdb, COL, auditRegistrar, AUDIT_CAMPOS, AUDIT_ABAS */
+/* global DB, genId, firebaseCreate, firebaseUpdate, firebaseDelete, authNome, openModal, closeModal, showToast, save, fdb, COL, auditRegistrar, AUDIT_CAMPOS, AUDIT_ABAS */
 (function () {
   var COLN = 'protClientes';
   var MES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
@@ -41,7 +41,7 @@
 
   // nomes amigáveis no Registro (roda quando a página termina de carregar)
   function registrarAudit() {
-    try { if (typeof AUDIT_CAMPOS === 'object' && AUDIT_CAMPOS) Object.assign(AUDIT_CAMPOS, { agencia: 'agência', endereco: 'endereço', material: 'material', vendedor: 'vendedor', mes: 'mês', dia: 'dia', email: 'e-mail', obs: 'observações', ultimoAniv: 'último protocolo de aniversário', ultimaEntrega: 'último recibo de entrega' }); } catch (e) {}
+    try { if (typeof AUDIT_CAMPOS === 'object' && AUDIT_CAMPOS) Object.assign(AUDIT_CAMPOS, { agencia: 'agência', endereco: 'endereço', material: 'material', vendedor: 'vendedor', mes: 'mês', dia: 'dia', email: 'e-mail', obs: 'observações', ultimoAniv: 'último protocolo de aniversário', ultimaEntrega: 'último recibo de entrega', ultimoEmailAniv: 'último e-mail de aniversário' }); } catch (e) {}
     try { if (typeof AUDIT_ABAS === 'object' && AUDIT_ABAS) AUDIT_ABAS[COLN] = 'Protocolos'; } catch (e) {}
   }
 
@@ -215,6 +215,7 @@
     var naFila = {}; fila().forEach(function (p) { if (p.clienteId) naFila[p.clienteId] = 1; });
     tit.textContent = ui.tipo === 'aniv' ? (ui.mes ? 'Aniversariantes de ' + MES[ui.mes - 1] : 'Aniversariantes do ano') : 'Clientes';
     ac.innerHTML = '<span class="pc-conta">' + l.length + '</span>' +
+      (l.length && ui.tipo === 'aniv' ? '<button class="btn btn-ghost btn-sm" onclick="PC.emailTodos()" title="E-mail de aniversário para os clientes desta lista"><i class="fa-solid fa-envelopes-bulk"></i>E-mail para todos</button>' : '') +
       (l.length ? '<button class="btn btn-ghost btn-sm" onclick="PC.todos()" title="Coloca todos da lista na fila"><i class="fa-solid fa-layer-group"></i>Todos na fila</button>' : '');
 
     if (!l.length) {
@@ -235,9 +236,25 @@
           (ui.tipo === 'aniv' && c.material ? '<span class="badge ' + (temPresente(c) ? 'badge-magenta' : 'badge-gray') + '">' + (temPresente(c) ? '<i class="fa-solid fa-gift"></i> ' : '') + esc(c.material) + '</span>' : '') +
           (c.vendedor ? '<span class="badge badge-blue">' + esc(c.vendedor) + '</span>' : '') + feito + '</div>' +
         '<button class="pc-lapis" onclick="event.stopPropagation();PC.editarCliente(\'' + esc(c.id) + '\')" title="Editar cadastro"><i class="fa-solid fa-pen"></i></button>' +
+        (ui.tipo === 'aniv' ? botaoEmail(c) : '<span></span>') +
         '<span class="pc-check"><i class="fa-solid ' + (naFila[c.id] ? 'fa-circle-check' : 'fa-circle-plus') + '"></i></span>' +
       '</div>';
     }).join('');
+  }
+
+  // depois de abrir/enviar o e-mail: grava a data (e o e-mail novo, se digitado) no cadastro
+  function aoMandarEmail(c, up) {
+    try { firebaseUpdate(COLN, c.id, up); } catch (e) {}
+    clearTimeout(ui._tm); ui._tm = setTimeout(function () { renderTopo(); renderLista(); }, 120);
+  }
+
+  // botão ✉ do e-mail de aniversário (fica verde depois de mandado no ano)
+  function botaoEmail(c) {
+    var feito = c.ultimoEmailAniv && c.ultimoEmailAniv.slice(0, 4) === anoAtual();
+    var tit = feito ? 'E-mail de aniversário mandado em ' + dataBr(c.ultimoEmailAniv) + ' · abrir de novo'
+                    : 'E-mail de aniversário' + (c.email ? ' para ' + c.email : ' (sem e-mail no cadastro)');
+    return '<button class="pc-mail' + (feito ? ' feito' : '') + (c.email ? '' : ' sem') + '" onclick="event.stopPropagation();PC.email(\'' + esc(c.id) + '\')" title="' + esc(tit) + '">' +
+      '<i class="fa-solid ' + (feito ? 'fa-envelope-circle-check' : 'fa-envelope') + '"></i></button>';
   }
 
   // ---------- fila ----------
@@ -590,6 +607,18 @@
     imprimir: imprimir, pdf: pdf, ampliar: ampliar,
     novoCliente: function () { abrirCliente(null); },
     editarCliente: function (id) { abrirCliente(porId(id)); },
+    email: function (id) {
+      var c = porId(id);
+      if (!c) return;
+      if (!window.PC_EMAIL) { showToast('Falta carregar o arquivo protocolos-email.js', 'error'); return; }
+      window.PC_EMAIL.abrir([c], aoMandarEmail, { modo: 'um' });
+    },
+    emailTodos: function () {
+      if (!window.PC_EMAIL) { showToast('Falta carregar o arquivo protocolos-email.js', 'error'); return; }
+      var l = filtrados();
+      if (!l.length) { showToast('Ninguém nesta lista', 'info'); return; }
+      window.PC_EMAIL.abrir(l, aoMandarEmail, { modo: 'lote' });
+    },
     salvarCliente: salvarCliente, excluirCliente: excluirCliente,
     carregarPlanilha: carregarPlanilha
   };

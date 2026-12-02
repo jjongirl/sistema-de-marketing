@@ -35,3 +35,35 @@ A lista começa vazia. Clique em **Carregar planilha de aniversários**: os 397 
 6. Depois de imprimir ou baixar, o cliente ganha o selo **✓ gerado** no ano e entra na contagem de "Protocolos gerados".
 
 **Protocolo em branco** abre um protocolo vazio para preencher à mão.
+
+---
+
+# Atualização 2: e-mail de aniversário
+
+No modo **Aniversário**:
+
+- O botão **✉** de cada cliente abre o e-mail de aniversário já com o nome do cliente.
+- O botão **E-mail para todos**, no topo da lista, abre a mesma janela com todos os aniversariantes do mês. Há a opção **Marcar todos**, e quem já recebeu o e-mail este ano começa desmarcado. Para quem não tem e-mail, dá para digitar na própria lista, e o endereço fica salvo no cadastro.
+
+## Como enviar
+
+- **Abrir no e-mail**: abre uma mensagem nova no programa de e-mail do computador (o padrão do Windows, como o Thunderbird), já com o destinatário e o assunto. O e-mail é copiado na hora: clique no corpo da mensagem e aperte **Ctrl+V**. Com vários clientes, o botão passa para o próximo a cada clique ("Abrir no e-mail · Ana (2 de 8)").
+- **Enviar direto**: envia na hora pelo e-mail do sistema, cada um com o nome do próprio cliente.
+
+Depois do envio, o botão ✉ fica verde até o fim do ano.
+
+## Modelos
+
+O botão **Modelos**, na janela do e-mail, serve para adicionar um modelo novo (um arquivo .html ou o código colado), escolher qual é o padrão e excluir modelos. O modelo original continua disponível, com o texto editável.
+
+Nos modelos novos, escreva **{{nome}}** onde entra o primeiro nome do cliente. Também funcionam {{nome_completo}} e {{agencia}}. Se o arquivo tiver um "Olá, Fulano!", o sistema troca pelo nome sozinho. As imagens precisam estar dentro do arquivo (como no modelo atual) ou ser links da internet. O limite é de 900 KB por modelo.
+
+## Arquivos desta atualização
+
+| Arquivo | O que é |
+|---|---|
+| `index.html` | **alterado** |
+| `protocolos.js` / `protocolos.css` | **alterados** |
+| `protocolos-email.js` | **novo** |
+| `email/aniversario-assoprando.gif` e `email/logo-impresul-email.png` | **novos**: imagens do modelo original, dentro de uma pasta `email` |
+| `api/send-email.js` | **alterado**: o envio direto agora coloca as imagens dentro do e-mail |
