@@ -1,0 +1,18 @@
+/* ============================================================
+   ABAS "CREATIVE STUDIO" E "CONVERSOR DE ARQUIVOS"
+   O quadro ocupa a área de conteúdo inteira. O visual de dentro
+   segue o painel Aparência (ver ponte-tema.js).
+============================================================ */
+#page-studio.page-content,#page-conversor.page-content{padding:0 !important;max-width:none !important;width:100%;flex:none;position:relative;overflow:hidden}
+#page-studio iframe,#page-conversor iframe{display:block;width:100%;height:100%;border:0;background:transparent;opacity:0;transition:opacity .15s}
+html:not([data-theme=light]) :is(#page-studio,#page-conversor) iframe{color-scheme:dark}
+html[data-theme=light] :is(#page-studio,#page-conversor) iframe{color-scheme:light}
+#page-studio iframe.on,#page-conversor iframe.on{opacity:1}
+.est-carregando{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:10px;color:var(--text-secondary);font-size:13px}
+.est-carregando i{color:var(--accent-blue)}
+#page-studio.est-cheia{position:fixed;inset:0;height:100dvh !important;z-index:400;background:var(--bg-base)}
+html.est-sem-rolagem,html.est-sem-rolagem body{overflow:hidden}
+html.est-sem-rolagem .sidebar,html.est-sem-rolagem .topbar{visibility:hidden}
+.est-aviso{padding:24px}
+.est-aviso .card{max-width:560px}
+.est-aviso p{margin-top:8px;color:var(--text-secondary);font-size:13px}

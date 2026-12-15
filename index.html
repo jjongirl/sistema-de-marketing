@@ -1499,6 +1499,7 @@ textarea.form-control{resize:vertical;min-height:80px}
 <link rel="stylesheet" href="campanhas.css">
 <link rel="stylesheet" href="biblioteca.css">
 <link rel="stylesheet" href="avisos.css">
+<link rel="stylesheet" href="estudios.css">
 <link rel="stylesheet" href="mobile.css">
 <script src="tema-visual.js"></script>
 <script src="perfil.js"></script>
@@ -1512,6 +1513,7 @@ textarea.form-control{resize:vertical;min-height:80px}
 <script src="protocolos-email.js"></script>
 <script src="campanhas.js"></script>
 <script src="biblioteca.js"></script>
+<script src="estudios.js"></script>
 <script src="avisos-regras.js"></script>
 <script src="avisos.js"></script>
 <script src="mobile.js"></script>
@@ -1593,6 +1595,8 @@ textarea.form-control{resize:vertical;min-height:80px}
     <div class="nav-item" onclick="navigate('gerador')">
       <i class="fa-solid fa-image"></i>Gerador de Prompts
     </div>
+    <div class="nav-item" onclick="navigate('studio')"><i class="fa-solid fa-palette"></i>Creative Studio</div>
+    <div class="nav-item" onclick="navigate('conversor')"><i class="fa-solid fa-right-left"></i>Conversor de arquivos</div>
 
     <div class="nav-section-label">Analytics</div>
     <div class="nav-item" onclick="navigate('relatorios')"><i class="fa-solid fa-chart-line"></i>Relatórios</div>
@@ -1772,6 +1776,10 @@ textarea.form-control{resize:vertical;min-height:80px}
 
   <!-- BIBLIOTECA DA MARCA (biblioteca.js monta o conteúdo) -->
   <section class="page-content" id="page-biblioteca"></section>
+
+  <!-- CREATIVE STUDIO e CONVERSOR (estudios.js abre as pastas studio/ e conversor/) -->
+  <section class="page-content" id="page-studio"></section>
+  <section class="page-content" id="page-conversor"></section>
 
   <!-- ==============================
        TAREFAS
@@ -3848,6 +3856,8 @@ const pageLabels = {
   verba:'Verba / Controle de despesas',
   protocolos:'Protocolos / Entrega e aniversário',
   biblioteca:'Estúdios de Criação / Biblioteca da marca',
+  studio:'Estúdios de Criação / Creative Studio',
+  conversor:'Estúdios de Criação / Conversor de arquivos',
   tarefas:'Tarefas / Kanban',
   calendario:'Calendário',
   pendencias:'Pendências',
@@ -3889,7 +3899,9 @@ function renderPage(p) {
     captacao:()=>{ if(window.CP) window.CP.render(); },
     verba:()=>{ if(window.VB) window.VB.render(); },
     protocolos:()=>{ if(window.PC) window.PC.render(); },
-    biblioteca:()=>{ if(window.BB) window.BB.render(); }
+    biblioteca:()=>{ if(window.BB) window.BB.render(); },
+    studio:()=>{ if(window.EST) window.EST.render('studio'); },
+    conversor:()=>{ if(window.EST) window.EST.render('conversor'); }
   };
   if (fns[p]) fns[p]();
 }

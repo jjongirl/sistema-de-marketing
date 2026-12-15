@@ -23,6 +23,7 @@ self.addEventListener('fetch', function (e) {
   var url = new URL(req.url);
   if (url.origin !== self.location.origin) return;   // Firebase, fontes, CDNs: direto
   if (url.pathname.indexOf('/api/') === 0) return;   // funções da Vercel: direto
+  if (url.pathname.indexOf('/conversor/') === 0) return; // conversores são pesados: ficam só no cache normal do navegador
 
   e.respondWith(
     fetch(req).then(function (res) {
