@@ -1,0 +1,167 @@
+{
+ "name": "Comparativo em texto",
+ "brand": "impresul",
+ "category": "Instagram",
+ "type": "Post",
+ "w": 1080,
+ "h": 1350,
+ "unit": "px",
+ "dpi": 96,
+ "bleed": 0,
+ "margin": 75,
+ "pages": [
+  {
+   "bg": {
+    "type": "solid",
+    "color": "#000000"
+   },
+   "children": [
+    {
+     "type": "image",
+     "name": "Cabeçalho",
+     "assetId": "brand:impresul-feed-branco.svg",
+     "x": 50,
+     "y": 24,
+     "w": 152,
+     "h": 102.0
+    },
+    {
+     "type": "text",
+     "text": "O arquivo que chega",
+     "x": 75.4,
+     "y": 211,
+     "w": 900,
+     "h": 65,
+     "size": 65,
+     "weight": 400,
+     "font": "Circular Std",
+     "lh": 1.077,
+     "fill": {
+      "type": "solid",
+      "color": "#FFFFFF"
+     },
+     "ls": -1.95,
+     "name": "Título, linha 1"
+    },
+    {
+     "type": "text",
+     "text": "define o que sai.",
+     "x": 75.4,
+     "y": 281,
+     "w": 900,
+     "h": 65,
+     "size": 65,
+     "weight": 900,
+     "font": "Circular Std",
+     "lh": 1.077,
+     "fill": {
+      "type": "solid",
+      "color": "#FFFFFF"
+     },
+     "ls": -1.95,
+     "name": "Título, linha 2"
+    },
+    {
+     "type": "rect",
+     "x": 75.4,
+     "y": 384,
+     "w": 413.5,
+     "h": 2,
+     "fill": {
+      "type": "solid",
+      "color": "#FFFFFF"
+     },
+     "radius": 0,
+     "name": "Fio"
+    },
+    {
+     "type": "text",
+     "text": "Arquivo aberto:",
+     "x": 75,
+     "y": 430,
+     "w": 440,
+     "h": 34,
+     "size": 34,
+     "weight": 900,
+     "font": "Circular Std",
+     "lh": 1.06,
+     "fill": {
+      "type": "solid",
+      "color": "#FFFFFF"
+     },
+     "ls": -0.5,
+     "name": "Coluna 1"
+    },
+    {
+     "type": "text",
+     "text": "Pede as mesmas fontes instaladas.\n\nPerde imagens que não foram incorporadas.\n\nPode mudar de uma versão do programa para outra.",
+     "x": 75,
+     "y": 502,
+     "w": 440,
+     "h": 34,
+     "size": 34,
+     "weight": 400,
+     "font": "Circular Std",
+     "lh": 1.06,
+     "fill": {
+      "type": "solid",
+      "color": "#FFFFFF"
+     },
+     "ls": -0.5,
+     "list": "bullet",
+     "name": "Lista"
+    },
+    {
+     "type": "rect",
+     "x": 534.6,
+     "y": 430,
+     "w": 2,
+     "h": 420,
+     "fill": {
+      "type": "solid",
+      "color": "#FFFFFF"
+     },
+     "radius": 0,
+     "name": "Fio vertical"
+    },
+    {
+     "type": "text",
+     "text": "PDF fechado:",
+     "x": 583,
+     "y": 430,
+     "w": 440,
+     "h": 34,
+     "size": 34,
+     "weight": 900,
+     "font": "Circular Std",
+     "lh": 1.06,
+     "fill": {
+      "type": "solid",
+      "color": "#FFFFFF"
+     },
+     "ls": -0.5,
+     "name": "Coluna 2"
+    },
+    {
+     "type": "text",
+     "text": "Leva as fontes incorporadas ou em curvas.\n\nSai com sangria e marcas de corte.\n\nAbre igual em qualquer computador.",
+     "x": 583,
+     "y": 502,
+     "w": 440,
+     "h": 34,
+     "size": 34,
+     "weight": 400,
+     "font": "Circular Std",
+     "lh": 1.06,
+     "fill": {
+      "type": "solid",
+      "color": "#FFFFFF"
+     },
+     "ls": -0.5,
+     "list": "bullet",
+     "name": "Lista"
+    }
+   ]
+  }
+ ]
+}

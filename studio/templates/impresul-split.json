@@ -1,0 +1,151 @@
+{
+ "name": "Split com foto",
+ "brand": "impresul",
+ "category": "Instagram",
+ "type": "Post",
+ "w": 1080,
+ "h": 1350,
+ "unit": "px",
+ "dpi": 96,
+ "bleed": 0,
+ "margin": 75,
+ "pages": [
+  {
+   "bg": {
+    "type": "solid",
+    "color": "#000000"
+   },
+   "children": [
+    {
+     "type": "image",
+     "name": "Foto em P&B",
+     "x": 573,
+     "y": 0,
+     "w": 507,
+     "h": 1350,
+     "radius": 0
+    },
+    {
+     "type": "image",
+     "name": "Cabeçalho",
+     "assetId": "brand:impresul-feed-branco.svg",
+     "x": 50,
+     "y": 24,
+     "w": 152,
+     "h": 102.0
+    },
+    {
+     "type": "text",
+     "text": "Aprovou\nna tela e",
+     "x": 75.4,
+     "y": 349,
+     "w": 480,
+     "h": 65,
+     "size": 65,
+     "weight": 400,
+     "font": "Circular Std",
+     "lh": 1.077,
+     "fill": {
+      "type": "solid",
+      "color": "#FFFFFF"
+     },
+     "ls": -1.95,
+     "name": "Título, parte 1"
+    },
+    {
+     "type": "text",
+     "text": "estranhou\nno papel?",
+     "x": 75.4,
+     "y": 489,
+     "w": 480,
+     "h": 65,
+     "size": 65,
+     "weight": 900,
+     "font": "Circular Std",
+     "lh": 1.077,
+     "fill": {
+      "type": "solid",
+      "color": "#FFFFFF"
+     },
+     "ls": -1.95,
+     "name": "Título, parte 2"
+    },
+    {
+     "type": "rect",
+     "x": 75.4,
+     "y": 671,
+     "w": 413.5,
+     "h": 2,
+     "fill": {
+      "type": "solid",
+      "color": "#FFFFFF"
+     },
+     "radius": 0,
+     "name": "Fio"
+    },
+    {
+     "type": "rect",
+     "x": 87.3,
+     "y": 714,
+     "w": 6.6,
+     "h": 56,
+     "fill": {
+      "type": "solid",
+      "color": "#FFFFFF"
+     },
+     "radius": 0,
+     "name": "Barra"
+    },
+    {
+     "type": "text",
+     "text": "A tela emite luz.\nO papel reflete.",
+     "x": 111.5,
+     "y": 709,
+     "w": 420,
+     "h": 29.45,
+     "size": 29.45,
+     "weight": 900,
+     "font": "Circular Std",
+     "lh": 1.077,
+     "fill": {
+      "type": "solid",
+      "color": "#FFFFFF"
+     },
+     "ls": -0.44,
+     "name": "Subtítulo"
+    },
+    {
+     "type": "rect",
+     "x": 75.4,
+     "y": 810,
+     "w": 413.5,
+     "h": 2,
+     "fill": {
+      "type": "solid",
+      "color": "#FFFFFF"
+     },
+     "radius": 0,
+     "name": "Fio"
+    },
+    {
+     "type": "text",
+     "text": "É por isso que a prova\nde cor vem antes da\ntiragem, e não depois\nda reclamação.",
+     "x": 77,
+     "y": 842,
+     "w": 470,
+     "h": 35,
+     "size": 35,
+     "weight": 400,
+     "font": "Circular Std",
+     "lh": 1.06,
+     "fill": {
+      "type": "solid",
+      "color": "#FFFFFF"
+     },
+     "ls": -0.5,
+     "name": "Texto"
+    }
+   ]
+  }
+ ]
+}

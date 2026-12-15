@@ -1,0 +1,121 @@
+{
+ "name": "Cartão de visita Click",
+ "brand": "click",
+ "category": "Impresso",
+ "type": "Impresso",
+ "w": 90,
+ "h": 50,
+ "unit": "mm",
+ "dpi": 300,
+ "bleed": 3,
+ "margin": 4,
+ "pages": [
+  {
+   "bg": {
+    "type": "solid",
+    "color": "#132957"
+   },
+   "children": [
+    {
+     "type": "image",
+     "name": "Arabesco",
+     "assetId": "brand:click-arabesco-branco.png",
+     "x": -35,
+     "y": -35,
+     "w": 470,
+     "h": 331.87
+    },
+    {
+     "type": "image",
+     "name": "Logo completo",
+     "assetId": "brand:click-cor-branco.svg",
+     "x": 540,
+     "y": 148,
+     "w": 430,
+     "h": 295.14
+    }
+   ]
+  },
+  {
+   "bg": {
+    "type": "solid",
+    "color": "#FFFFFF"
+   },
+   "children": [
+    {
+     "type": "text",
+     "text": "Seu nome",
+     "x": 80,
+     "y": 96,
+     "w": 640,
+     "h": 72,
+     "size": 72,
+     "weight": 700,
+     "font": "Heebo",
+     "lh": 1.1,
+     "fill": {
+      "type": "solid",
+      "color": "#132957"
+     },
+     "name": "Nome"
+    },
+    {
+     "type": "text",
+     "text": "Marketing e Vendas",
+     "x": 80,
+     "y": 178,
+     "w": 640,
+     "h": 40,
+     "size": 40,
+     "weight": 300,
+     "font": "Heebo",
+     "lh": 1.2,
+     "fill": {
+      "type": "solid",
+      "color": "#132957"
+     },
+     "name": "Cargo"
+    },
+    {
+     "type": "rect",
+     "x": 80,
+     "y": 256,
+     "w": 84,
+     "h": 8,
+     "fill": {
+      "type": "solid",
+      "color": "#E6007E"
+     },
+     "radius": 4,
+     "name": "Fio"
+    },
+    {
+     "type": "text",
+     "text": "51 3381.0978\nmarketing@clickimpresso.com.br\nwww.clickimpresso.com.br\nRio Grande do Sul",
+     "x": 80,
+     "y": 300,
+     "w": 700,
+     "h": 34,
+     "size": 34,
+     "weight": 400,
+     "font": "Heebo",
+     "lh": 1.45,
+     "fill": {
+      "type": "solid",
+      "color": "#132957"
+     },
+     "name": "Contato"
+    },
+    {
+     "type": "image",
+     "name": "Logo navy",
+     "assetId": "brand:click-navy.svg",
+     "x": 790,
+     "y": 96,
+     "w": 190,
+     "h": 89.67
+    }
+   ]
+  }
+ ]
+}

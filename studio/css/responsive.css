@@ -1,0 +1,11 @@
+.monly{display:none}
+@media(max-width:1180px){.editor{grid-template-columns:64px 226px minmax(0,1fr) 250px}.sstate span{display:none}.dname{width:170px}.egrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:900px){
+.monly{display:inline-grid}
+.editor{grid-template:48px minmax(0,1fr) 58px/minmax(0,1fr)}.mid{grid-area:2/1}.rail{grid-area:3/1;flex-direction:row;border:0;border-top:1px solid var(--line);padding:3px 4px;overflow-x:auto}.rail button{flex:1 0 58px;padding:5px 0 3px}
+.left,.right{grid-area:2/1;position:relative;z-index:4;align-self:end;height:min(52vh,430px);border:0;border-top:1px solid var(--line);box-shadow:var(--shadow);display:none}.lopen .left,.ropen .right{display:block}.egrid{grid-template-columns:repeat(6,minmax(0,1fr))}.ugrid,.tgrid{grid-template-columns:repeat(3,minmax(0,1fr))}.lgrid,.ggrid,.bgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.etop{grid-template-columns:minmax(0,1fr) auto auto;padding:0 4px;gap:2px}.dname{width:100%;min-width:50px}.tr .btn span,.tc .ib:nth-child(3),.zoomb{display:none}.tr .btn{padding:0 10px;margin:0}.tl,.tc,.tr{gap:0}.stagebar .ib{width:38px;height:38px}.uwrap>.ib,.pg .ib,.ly .ib{opacity:1}
+.dash{grid-template-columns:minmax(0,1fr)}.side{display:none}.dash.mopen .side{display:flex;position:fixed;inset:0 auto 0 0;width:270px;z-index:50;box-shadow:0 0 0 100vw rgba(10,12,15,.5)}.dtop{padding:0 14px}.dmain{padding:10px 16px 48px}.formats{margin:0 -16px;border-radius:0;padding:14px 12px}.fline .ib{opacity:1}
+.exp-w,.np{grid-template-columns:minmax(0,1fr)}.exp-pv{position:static;padding:12px}.exp-pv canvas{max-height:170px}.nf2{position:static}.srow{align-items:flex-start;flex-direction:column;gap:8px}input.inp,select.inp,.nf input,.sel select{font-size:16px}
+}
+@media(max-width:560px){h1{font-size:25px}.dtop .btn span{display:none}.dtop .btn{padding:0 11px}.dtop .grow{display:none}.pgrid,.tplg{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}.pth{height:158px;padding:10px}.pth img{max-height:138px}.fmts,.npg{grid-template-columns:repeat(2,minmax(0,1fr))}.plist .pinf{grid-template-columns:minmax(0,1fr);gap:0}.plist .when{display:none}.modal-bg{padding:8px}.mbody,.modal footer{padding-left:16px;padding-right:16px}.tl .ib{width:28px}}

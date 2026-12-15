@@ -1,0 +1,457 @@
+{
+ "name": "Carrossel de conteúdo",
+ "brand": "click",
+ "category": "Instagram",
+ "type": "Carrossel",
+ "w": 1080,
+ "h": 1350,
+ "unit": "px",
+ "dpi": 96,
+ "bleed": 0,
+ "margin": 62,
+ "pages": [
+  {
+   "bg": {
+    "type": "solid",
+    "color": "#132957"
+   },
+   "children": [
+    {
+     "type": "image",
+     "name": "Arabesco",
+     "assetId": "brand:click-arabesco-branco.png",
+     "x": 460,
+     "y": 0,
+     "w": 620,
+     "h": 437.79,
+     "flipX": true,
+     "opacity": 0.14
+    },
+    {
+     "type": "image",
+     "name": "Logo Click",
+     "assetId": "brand:click-branco.svg",
+     "x": 61,
+     "y": 37,
+     "w": 148,
+     "h": 69.85
+    },
+    {
+     "type": "group",
+     "name": "Título adesivo",
+     "x": 40,
+     "y": 480,
+     "w": 1000,
+     "h": 417.7,
+     "children": [
+      {
+       "type": "text",
+       "text": "O seu",
+       "x": 0,
+       "y": 0,
+       "w": 1000,
+       "h": 107,
+       "size": 107,
+       "weight": 800,
+       "font": "Heebo",
+       "lh": 1,
+       "fill": {
+        "type": "solid",
+        "color": "#009FE3"
+       },
+       "align": "center",
+       "upper": true,
+       "italic": false,
+       "stroke": {
+        "type": "solid",
+        "color": "#FFFFFF"
+       },
+       "strokeW": 12,
+       "name": "O seu"
+      },
+      {
+       "type": "text",
+       "text": "cartão",
+       "x": 0,
+       "y": 84.3,
+       "w": 1000,
+       "h": 122,
+       "size": 122,
+       "weight": 800,
+       "font": "Sari",
+       "lh": 1,
+       "fill": {
+        "type": "solid",
+        "color": "#E6007E"
+       },
+       "align": "center",
+       "upper": false,
+       "italic": true,
+       "stroke": {
+        "type": "solid",
+        "color": "#FFFFFF"
+       },
+       "strokeW": 12,
+       "name": "cartão"
+      },
+      {
+       "type": "text",
+       "text": "diz o quê",
+       "x": 0,
+       "y": 211.4,
+       "w": 1000,
+       "h": 107,
+       "size": 107,
+       "weight": 800,
+       "font": "Heebo",
+       "lh": 1,
+       "fill": {
+        "type": "solid",
+        "color": "#009FE3"
+       },
+       "align": "center",
+       "upper": true,
+       "italic": false,
+       "stroke": {
+        "type": "solid",
+        "color": "#FFFFFF"
+       },
+       "strokeW": 12,
+       "name": "diz o quê"
+      },
+      {
+       "type": "text",
+       "text": "de você?",
+       "x": 0,
+       "y": 295.7,
+       "w": 1000,
+       "h": 122,
+       "size": 122,
+       "weight": 800,
+       "font": "Sari",
+       "lh": 1,
+       "fill": {
+        "type": "solid",
+        "color": "#E6007E"
+       },
+       "align": "center",
+       "upper": false,
+       "italic": true,
+       "stroke": {
+        "type": "solid",
+        "color": "#FFFFFF"
+       },
+       "strokeW": 12,
+       "name": "de você?"
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "text": "Antes da primeira conversa,\nele já falou por você.",
+     "x": 190,
+     "y": 932,
+     "w": 700,
+     "h": 32,
+     "size": 32,
+     "weight": 700,
+     "font": "Heebo",
+     "lh": 1.2,
+     "fill": {
+      "type": "solid",
+      "color": "#FFFFFF"
+     },
+     "align": "center",
+     "name": "Apoio"
+    }
+   ]
+  },
+  {
+   "bg": {
+    "type": "solid",
+    "color": "#009FE3"
+   },
+   "children": [
+    {
+     "type": "image",
+     "name": "Logo Click",
+     "assetId": "brand:click-branco.svg",
+     "x": 61,
+     "y": 37,
+     "w": 148,
+     "h": 69.85
+    },
+    {
+     "type": "text",
+     "text": "Três coisas que o cartão conta antes de você",
+     "x": 62,
+     "y": 172,
+     "w": 760,
+     "h": 45,
+     "size": 45,
+     "weight": 800,
+     "font": "Heebo",
+     "lh": 1.1555555555555554,
+     "fill": {
+      "type": "solid",
+      "color": "#FFFFFF"
+     },
+     "upper": true,
+     "name": "Título"
+    },
+    {
+     "type": "text",
+     "text": "E quem recebe percebe tudo na mão.",
+     "x": 62,
+     "y": 296,
+     "w": 750,
+     "h": 40,
+     "size": 40,
+     "weight": 500,
+     "font": "Heebo",
+     "lh": 1,
+     "fill": {
+      "type": "solid",
+      "color": "#FFED00"
+     },
+     "name": "Apoio"
+    },
+    {
+     "type": "group",
+     "name": "Card o papel",
+     "x": 62,
+     "y": 400,
+     "w": 951,
+     "h": 252,
+     "children": [
+      {
+       "type": "rect",
+       "x": 0,
+       "y": 0,
+       "w": 951,
+       "h": 252,
+       "fill": {
+        "type": "solid",
+        "color": "#132957"
+       },
+       "radius": 30,
+       "name": "Card"
+      },
+      {
+       "type": "text",
+       "text": "o papel",
+       "x": 48,
+       "y": 42,
+       "w": 855,
+       "h": 38,
+       "size": 38,
+       "weight": 800,
+       "font": "Sari",
+       "lh": 1.1,
+       "fill": {
+        "type": "solid",
+        "color": "#FFED00"
+       },
+       "italic": true,
+       "name": "Título do card"
+      },
+      {
+       "type": "text",
+       "text": "Um cartão em couchê 300g fica firme na mão. Papel fino dobra na carteira.",
+       "x": 48,
+       "y": 104,
+       "w": 855,
+       "h": 37,
+       "size": 37,
+       "weight": 500,
+       "font": "Heebo",
+       "lh": 1.08,
+       "fill": {
+        "type": "solid",
+        "color": "#FFFFFF"
+       },
+       "name": "Texto do card"
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "name": "Card o acabamento",
+     "x": 62,
+     "y": 694,
+     "w": 951,
+     "h": 252,
+     "children": [
+      {
+       "type": "rect",
+       "x": 0,
+       "y": 0,
+       "w": 951,
+       "h": 252,
+       "fill": {
+        "type": "solid",
+        "color": "#132957"
+       },
+       "radius": 30,
+       "name": "Card"
+      },
+      {
+       "type": "text",
+       "text": "o acabamento",
+       "x": 48,
+       "y": 42,
+       "w": 855,
+       "h": 38,
+       "size": 38,
+       "weight": 800,
+       "font": "Sari",
+       "lh": 1.1,
+       "fill": {
+        "type": "solid",
+        "color": "#FFED00"
+       },
+       "italic": true,
+       "name": "Título do card"
+      },
+      {
+       "type": "text",
+       "text": "Laminação fosca, verniz localizado ou hot stamping dão vontade de passar o dedo.",
+       "x": 48,
+       "y": 104,
+       "w": 855,
+       "h": 37,
+       "size": 37,
+       "weight": 500,
+       "font": "Heebo",
+       "lh": 1.08,
+       "fill": {
+        "type": "solid",
+        "color": "#FFFFFF"
+       },
+       "name": "Texto do card"
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "name": "Card a informação",
+     "x": 62,
+     "y": 988,
+     "w": 951,
+     "h": 252,
+     "children": [
+      {
+       "type": "rect",
+       "x": 0,
+       "y": 0,
+       "w": 951,
+       "h": 252,
+       "fill": {
+        "type": "solid",
+        "color": "#132957"
+       },
+       "radius": 30,
+       "name": "Card"
+      },
+      {
+       "type": "text",
+       "text": "a informação",
+       "x": 48,
+       "y": 42,
+       "w": 855,
+       "h": 38,
+       "size": 38,
+       "weight": 800,
+       "font": "Sari",
+       "lh": 1.1,
+       "fill": {
+        "type": "solid",
+        "color": "#FFED00"
+       },
+       "italic": true,
+       "name": "Título do card"
+      },
+      {
+       "type": "text",
+       "text": "Nome, o que você faz e um jeito fácil de chamar.\nO resto pode ficar no site.",
+       "x": 48,
+       "y": 104,
+       "w": 855,
+       "h": 37,
+       "size": 37,
+       "weight": 500,
+       "font": "Heebo",
+       "lh": 1.08,
+       "fill": {
+        "type": "solid",
+        "color": "#FFFFFF"
+       },
+       "name": "Texto do card"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "bg": {
+    "type": "solid",
+    "color": "#009FE3"
+   },
+   "children": [
+    {
+     "type": "image",
+     "name": "Logo Click",
+     "assetId": "brand:click-branco.svg",
+     "x": 61,
+     "y": 37,
+     "w": 148,
+     "h": 69.85
+    },
+    {
+     "type": "text",
+     "text": "E o seu, anda dizendo o que por aí?",
+     "x": 62,
+     "y": 172,
+     "w": 620,
+     "h": 45,
+     "size": 45,
+     "weight": 800,
+     "font": "Heebo",
+     "lh": 1.1555555555555554,
+     "fill": {
+      "type": "solid",
+      "color": "#FFFFFF"
+     },
+     "upper": true,
+     "name": "Título"
+    },
+    {
+     "type": "text",
+     "text": "Manda uma foto dele no direct que a gente comenta o papel e o acabamento.",
+     "x": 62,
+     "y": 296,
+     "w": 750,
+     "h": 40,
+     "size": 40,
+     "weight": 500,
+     "font": "Heebo",
+     "lh": 1,
+     "fill": {
+      "type": "solid",
+      "color": "#FFED00"
+     },
+     "name": "Apoio"
+    },
+    {
+     "type": "image",
+     "name": "Foto do cartão",
+     "x": 62,
+     "y": 460,
+     "w": 951,
+     "h": 820,
+     "radius": 30
+    }
+   ]
+  }
+ ]
+}

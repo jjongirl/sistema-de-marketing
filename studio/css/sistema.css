@@ -1,0 +1,39 @@
+/* ============================================================
+   O Creative Studio com a cara do sistema
+   As variáveis --s-* chegam do painel Aparência (ponte-tema.js).
+   Não mexe nas cores das artes, só na interface.
+============================================================ */
+:root,:root[data-mode=dark]{
+  --canvas:var(--s-tela);--bg:var(--s-base);--panel:var(--s-card);--soft:var(--s-suave);--soft2:var(--s-suave2);--line:var(--s-linha);
+  --ink:var(--s-tinta);--ink2:var(--s-tinta2);--ink3:var(--s-tinta3);--act:var(--s-acento-texto);--acts:var(--s-acento-suave);
+  --prim:var(--s-acento);--primi:var(--s-no);--err:var(--s-erro);--ok:var(--s-ok);--r:calc(10px*var(--rk,1));
+  --ui:var(--s-fonte)}
+html,body{background:transparent}
+body{font-size:13px}
+h1{font-family:var(--s-titulo,var(--ui));font-size:var(--s-titulo-tam,18px);font-weight:var(--s-titulo-peso,800);letter-spacing:var(--s-titulo-esp,-.02em)}
+h2{font-family:var(--s-titulo,var(--ui));font-size:15px;font-weight:700;letter-spacing:-.01em}
+.btn{font-size:12.5px;border:1px solid var(--line)}.btn.primary,.btn.danger{border-color:transparent}
+.etop,.rail,.left,.right,.strip{background:var(--s-card)}
+
+/* o menu próprio vira uma faixa de abas: o menu lateral já é o do sistema */
+.dash{grid-template:auto auto minmax(0,1fr)/minmax(0,1fr)}
+.dtop{grid-row:1;padding:16px var(--s-margem,24px) 10px;background:none}.dtop .monly{display:none}
+.side,.dash.mopen .side{grid-row:2;display:block;position:static;width:auto;background:none;border:0;padding:0 var(--s-margem,24px);overflow:visible;box-shadow:none}
+.side>.lk{display:none}
+.side nav{display:flex;gap:4px;margin:0;overflow-x:auto;border-bottom:1px solid var(--line);scrollbar-width:none}
+.side nav a{flex:none;gap:7px;padding:0 12px;min-height:40px;border-radius:0;font-size:12.5px;font-weight:600;border-bottom:2px solid transparent;margin-bottom:-1px}
+.side nav a:hover{background:none;color:var(--ink)}.side nav a.on{background:none;color:var(--act);border-color:var(--act);font-weight:700}
+.side nav a .ic{width:15px;height:15px}
+.fhead{display:inline-flex;margin:10px 4px 0 0;padding:0;font-size:12px;vertical-align:middle}
+.ftree{display:inline;font-size:12.5px}.ftree .hint{display:inline-block;margin-top:10px;padding:0;vertical-align:middle;font-size:12px}.fnode,.fkids{display:contents}
+.fline{display:inline-flex;vertical-align:middle;margin:10px 6px 0 0;background:var(--soft);border-radius:calc(8px*var(--rk,1))}.fline a{min-height:30px;gap:6px;padding:0 4px 0 10px}.fline .ib{opacity:1;width:26px;height:26px}
+.fline.on{background:var(--acts);color:var(--act)}.fline.on a{color:var(--act)}
+.dmain{grid-row:3;padding:12px var(--s-margem,24px) 48px}
+.formats{border:1px solid var(--line);border-radius:var(--s-raio)}
+.pth,.mgrid img,.blogos figure img{border-radius:var(--s-raio)}
+.fcard{border:1px solid var(--line)}
+.sset{background:var(--panel);border:1px solid var(--line);border-radius:var(--s-raio);padding:18px 20px 6px}.sset .srow:last-child{border-bottom:0}
+@media(min-width:960px){.home6 .tplg{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(max-width:900px){.dtop{padding:12px 14px 8px}.side,.dash.mopen .side{padding:0 14px}.formats{margin:0;border-radius:var(--s-raio)}.dmain{padding:10px 14px 40px}.side nav a{min-height:44px}}
+@media(max-width:560px){.dtop .search{flex:1}.srow{padding:12px 0}}
+.rail button{font-size:10px}

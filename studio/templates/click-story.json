@@ -1,0 +1,170 @@
+{
+ "name": "Story adesivo",
+ "brand": "click",
+ "category": "Stories",
+ "type": "Story",
+ "w": 1080,
+ "h": 1920,
+ "unit": "px",
+ "dpi": 96,
+ "bleed": 0,
+ "margin": 62,
+ "pages": [
+  {
+   "bg": {
+    "type": "solid",
+    "color": "#009FE3"
+   },
+   "children": [
+    {
+     "type": "image",
+     "name": "Arabesco",
+     "assetId": "brand:click-arabesco-branco.png",
+     "x": 330,
+     "y": 0,
+     "w": 750,
+     "h": 529.58,
+     "flipX": true,
+     "opacity": 0.2
+    },
+    {
+     "type": "image",
+     "name": "Logo Click",
+     "assetId": "brand:click-branco.svg",
+     "x": 416,
+     "y": 270,
+     "w": 248,
+     "h": 117.04
+    },
+    {
+     "type": "group",
+     "name": "Título adesivo",
+     "x": 40,
+     "y": 700,
+     "w": 1000,
+     "h": 417.7,
+     "children": [
+      {
+       "type": "text",
+       "text": "Seu negócio",
+       "x": 0,
+       "y": 0,
+       "w": 1000,
+       "h": 107,
+       "size": 107,
+       "weight": 800,
+       "font": "Heebo",
+       "lh": 1,
+       "fill": {
+        "type": "solid",
+        "color": "#009FE3"
+       },
+       "align": "center",
+       "upper": true,
+       "italic": false,
+       "stroke": {
+        "type": "solid",
+        "color": "#FFFFFF"
+       },
+       "strokeW": 12,
+       "name": "Seu negócio"
+      },
+      {
+       "type": "text",
+       "text": "na rua",
+       "x": 0,
+       "y": 84.3,
+       "w": 1000,
+       "h": 122,
+       "size": 122,
+       "weight": 800,
+       "font": "Sari",
+       "lh": 1,
+       "fill": {
+        "type": "solid",
+        "color": "#E6007E"
+       },
+       "align": "center",
+       "upper": false,
+       "italic": true,
+       "stroke": {
+        "type": "solid",
+        "color": "#FFFFFF"
+       },
+       "strokeW": 12,
+       "name": "na rua"
+      },
+      {
+       "type": "text",
+       "text": "sem sair",
+       "x": 0,
+       "y": 211.4,
+       "w": 1000,
+       "h": 107,
+       "size": 107,
+       "weight": 800,
+       "font": "Heebo",
+       "lh": 1,
+       "fill": {
+        "type": "solid",
+        "color": "#009FE3"
+       },
+       "align": "center",
+       "upper": true,
+       "italic": false,
+       "stroke": {
+        "type": "solid",
+        "color": "#FFFFFF"
+       },
+       "strokeW": 12,
+       "name": "sem sair"
+      },
+      {
+       "type": "text",
+       "text": "da loja",
+       "x": 0,
+       "y": 295.7,
+       "w": 1000,
+       "h": 122,
+       "size": 122,
+       "weight": 800,
+       "font": "Sari",
+       "lh": 1,
+       "fill": {
+        "type": "solid",
+        "color": "#E6007E"
+       },
+       "align": "center",
+       "upper": false,
+       "italic": true,
+       "stroke": {
+        "type": "solid",
+        "color": "#FFFFFF"
+       },
+       "strokeW": 12,
+       "name": "da loja"
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "text": "Flyer, adesivo e ímã levam a sua marca\naté quem passa todo dia.",
+     "x": 190,
+     "y": 1152,
+     "w": 700,
+     "h": 36,
+     "size": 36,
+     "weight": 500,
+     "font": "Heebo",
+     "lh": 1.25,
+     "fill": {
+      "type": "solid",
+      "color": "#FFFFFF"
+     },
+     "align": "center",
+     "name": "Apoio"
+    }
+   ]
+  }
+ ]
+}

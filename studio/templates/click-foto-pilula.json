@@ -1,0 +1,85 @@
+{
+ "name": "Foto com pílula",
+ "brand": "click",
+ "category": "Instagram",
+ "type": "Post",
+ "w": 1080,
+ "h": 1350,
+ "unit": "px",
+ "dpi": 96,
+ "bleed": 0,
+ "margin": 62,
+ "pages": [
+  {
+   "bg": {
+    "type": "solid",
+    "color": "#132957"
+   },
+   "children": [
+    {
+     "type": "image",
+     "name": "Foto do produto",
+     "x": 0,
+     "y": 0,
+     "w": 1080,
+     "h": 1350,
+     "radius": 0
+    },
+    {
+     "type": "rect",
+     "name": "Escurecer topo",
+     "x": 0,
+     "y": 0,
+     "w": 1080,
+     "h": 160,
+     "opacity": 0.35,
+     "fill": {
+      "type": "solid",
+      "color": "#132957"
+     }
+    },
+    {
+     "type": "image",
+     "name": "Logo Click",
+     "assetId": "brand:click-branco.svg",
+     "x": 61,
+     "y": 37,
+     "w": 148,
+     "h": 69.85
+    },
+    {
+     "type": "rect",
+     "x": 61,
+     "y": 1189,
+     "w": 330,
+     "h": 58,
+     "fill": {
+      "type": "solid",
+      "color": "#E6007E"
+     },
+     "radius": 29,
+     "name": "Pílula"
+    },
+    {
+     "type": "text",
+     "text": "com a sua arte",
+     "x": 61,
+     "y": 1200,
+     "w": 330,
+     "h": 30,
+     "size": 30,
+     "weight": 400,
+     "font": "Heebo",
+     "lh": 1.2,
+     "fill": {
+      "type": "solid",
+      "color": "#FFFFFF"
+     },
+     "upper": true,
+     "align": "center",
+     "name": "Texto da pílula"
+    }
+   ]
+  }
+ ]
+}
