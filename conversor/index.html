@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Conversor de arquivos</title>
+<script src="../ponte-tema.js"></script>
+<style>
+/* Each format is a poster: its name set to the full width, with the person's own file sitting in it. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#eef0f2,#15171a);--ink:light-dark(#15161a,#f1f2f4);--muted:light-dark(#5f656c,#a3a9b0);
+  --rule:light-dark(#d5d9dd,#30343a);--panel:light-dark(#fff,#212429);--soft:light-dark(#e2e5e8,#2a2e34);--bad:light-dark(#b3261e,#ff9a90);
+  --text:"Instrument Sans","Helvetica Neue",Arial,sans-serif;--big:"Anybody","Arial Black",Impact,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.4 var(--text);-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul{margin:0}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+button:disabled{cursor:default;opacity:.5}
+:focus-visible{outline:3px solid #2b5bd7;outline-offset:2px;border-radius:6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.app{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:0 44px;padding:0 52px 0 55px;max-width:1720px;margin:auto}
+.side{padding:26px 0 32px}
+.mark{font:900 15px/1.3 var(--big);font-stretch:110%;letter-spacing:-.01em;overflow-wrap:anywhere}
+h1{font-weight:600;font-size:43px;line-height:1.02;letter-spacing:-.045em;margin-top:27px}
+.lead{color:var(--muted);margin-top:14px;line-height:1.4}
+.pick{background:var(--ink);color:var(--bg);border:0;border-radius:9px;font-weight:600;padding:0 20px;height:48px;margin-top:23px}
+.pick:hover{background:light-dark(#33363d,#fff)}
+.or{color:var(--muted);font-size:14.5px;margin-top:11px}
+.link{background:none;border:0;padding:0;color:inherit;text-decoration:underline;text-underline-offset:3px;font:inherit}
+.link:hover{color:var(--ink)}
+.side h2{font-size:14.5px;font-weight:600;color:var(--muted);margin:30px 0 12px}
+.file{display:grid;grid-template-columns:minmax(0,1fr) 36px;align-items:center;border:1px solid var(--rule);border-radius:10px;padding:4px 6px 4px 4px;margin:0 0 8px}
+.file:has([aria-pressed=true]):not(:only-child){border-color:var(--ink)}
+.file>button:first-child{display:grid;grid-template-columns:44px minmax(0,1fr);gap:11px;align-items:center;background:none;border:0;text-align:left;padding:6px 8px}
+.tile{width:44px;height:44px;border-radius:5px;background:var(--c);color:var(--on);display:grid;place-items:center;font:900 13px/1 var(--big);overflow:hidden}
+.file b{display:block;font-weight:600;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.file small{color:var(--muted);font-size:14px}
+.x{background:none;border:0;width:36px;height:36px;font-size:20px;line-height:1;color:var(--muted);border-radius:6px}
+.x:hover{background:var(--soft);color:var(--ink)}
+.batch{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px;font-size:14.5px;padding:12px;border:1px solid var(--rule);border-radius:10px;background:var(--panel)}
+.batch>span{flex-basis:100%;font-weight:600}
+.batch select{flex:1 1 120px}
+.batch .run{flex-basis:100%;background:var(--soft);margin:2px 0 0}
+.batch .run i{background:var(--ink)}
+.batch .stat{flex-basis:100%;color:var(--muted);font-size:14px}
+.batch .stat:empty{display:none}
+.file small.bad{color:var(--bad)}
+.examples{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.examples button{display:flex;align-items:center;gap:9px;background:none;border:0;padding:8px 0;min-height:38px;text-align:left;font-size:15px}
+.examples button:hover,.examples [aria-pressed=true]{font-weight:600}
+.examples i{width:11px;height:14px;border-radius:2px;background:var(--c);flex:none}
+.foot{border-top:1px solid var(--rule);margin-top:26px;padding-top:15px;font-size:14px;color:var(--muted);line-height:1.4}
+.foot b{color:var(--ink);font-weight:600}
+.foot p+p{margin-top:10px;display:flex;gap:16px}
+main{padding:26px 0 60px}
+.top{display:flex;align-items:center;gap:12px;min-height:27px;margin-bottom:16px}
+.cards{position:relative}#save-all{height:34px;margin:-4px 0}.top h2{font-size:19px;font-weight:600;letter-spacing:-.015em;margin-right:auto}
+.btn{background:var(--panel);border:1px solid var(--rule);border-radius:8px;font-weight:600;font-size:15px;height:40px;padding:0 15px;white-space:nowrap}
+.btn:hover:not(:disabled){border-color:var(--ink)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(212px,1fr));gap:34px 20px}
+.poster{position:relative;container-type:inline-size;aspect-ratio:254/311;border-radius:6px;background:var(--c);color:var(--on);overflow:hidden}
+.word{position:absolute;left:0;right:0;top:4.6cqw;text-align:center;font:900 calc(39.5cqw*var(--k,1))/1 var(--big);height:39.5cqw;line-height:39.5cqw;white-space:nowrap}
+.paper{position:absolute;left:13%;right:13%;top:46%;bottom:0;background:#fff;color:#15161a;border-radius:2px 2px 0 0;box-shadow:0 5px 22px #0004;overflow:hidden}
+.paper{bottom:-12cqw;transition:translate .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+@media(hover:hover){.poster:hover .paper{translate:0 -6cqw;box-shadow:0 10px 30px #0005}}
+.poster:has(.zoom:focus-visible) .paper{translate:0 -6cqw}
+.paper img,.paper video{display:block;width:100%}
+.paper,.full{color-scheme:light}
+.paper.pic{bottom:auto;max-height:54%;border-radius:2px;background:repeating-conic-gradient(#e9ebed 0 25%,#fff 0 50%) 0 0/12px 12px}
+.paper pre{margin:0;padding:10px 11px;font:6.6px/1.6 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+.paper iframe{border:0;width:560px;height:900px;transform-origin:0 0;background:#fff;pointer-events:none}
+.paper audio{width:calc(100% - 12px);margin:12px 6px}
+.say{padding:14px 13px;font-size:13px;line-height:1.35;color:#4c5157;overflow-wrap:anywhere}
+.say b{display:block;color:#15161a;font-weight:600}
+.run{height:4px;background:#e2e5e8;margin-top:10px;border-radius:2px;overflow:hidden}
+.run i{display:block;height:100%;width:calc(var(--p,.08)*100%);background:var(--c);transition:width .25s}
+.zoom{position:absolute;inset:0;width:100%;background:none;border:0;border-radius:6px}
+.zoom:focus-visible{outline-offset:-5px;outline-color:#fff}
+.cap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:start;margin-top:11px}
+.cap b{display:block;font-weight:500;line-height:1.25;text-wrap:balance}
+.cap small{display:block;color:var(--muted);font-size:14px;margin-top:2px}
+.more{margin-top:46px}
+.more .top{flex-wrap:wrap}
+input[type=search],input[type=text],input[type=number],select{background:var(--panel);border:1px solid var(--rule);border-radius:8px;height:40px;padding:0 12px;max-width:100%}
+.fam{display:grid;grid-template-columns:150px minmax(0,1fr);gap:8px 16px;padding:13px 0;border-top:1px solid var(--rule)}
+.fam h3{font-size:15px;font-weight:600;padding-top:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{background:var(--c);color:var(--on);border:0;border-radius:5px;font:900 14px/1 var(--big);font-stretch:90%;padding:0 10px;height:34px}
+button.chip:hover{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--c)}
+.chip[aria-pressed=true]{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--ink)}
+.empty{color:var(--muted);max-width:56ch;display:grid;gap:12px;justify-items:start}
+dialog{border:0;border-radius:12px;padding:0;background:var(--bg);color:var(--ink);width:min(960px,calc(100vw - 24px));max-height:calc(100dvh - 32px);overflow:hidden}
+dialog[open]{display:flex;flex-direction:column}
+dialog::backdrop{background:#0b0c0e99}
+.dh{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:14px 14px 14px 24px;border-bottom:1px solid var(--rule)}
+.dh h2{font-size:19px;font-weight:600;letter-spacing:-.015em;margin-right:auto;overflow-wrap:anywhere}
+.db{overflow:auto;padding:20px 24px 24px;margin:0}
+.db>p+p,.db>h3{margin-top:14px}
+.db>p{max-width:68ch}
+pre.db{font:12px/1.5 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+.full{background:#fff;color:#15161a;border-radius:6px;overflow:auto;max-height:52vh}
+.full img,.full video{display:block;max-width:100%;margin:auto}
+.full pre{margin:0;padding:18px;font:13px/1.55 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+.full iframe{border:0;width:100%;height:50vh;display:block}
+.opts{display:flex;flex-wrap:wrap;gap:14px 18px;align-items:end;margin-top:18px}
+.opts label{display:grid;gap:5px;font-size:14px;color:var(--muted)}
+.opts label.tick{display:flex;align-items:center;height:40px}
+.notes{padding-left:18px;margin-top:16px;color:var(--muted);font-size:14.5px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:9px;z-index:9;max-width:90vw}
+.over{position:fixed;inset:0;z-index:8;background:#e5472f;color:#fff;display:grid;place-items:center;font:900 clamp(48px,14vw,200px)/1 var(--big);pointer-events:none}
+@media(max-width:1150px){.app{padding:0 24px;gap:0 32px;grid-template-columns:minmax(0,290px) minmax(0,1fr)}h1{font-size:37px}.mark{font-size:13px}}
+@media(max-width:860px){.app{grid-template-columns:minmax(0,1fr);padding:0 18px}.side{padding-bottom:0}h1{margin-top:20px}.side h2{margin:22px 0 8px}
+  .examples{display:flex;overflow-x:auto;gap:18px;margin:0 -18px;padding:0 18px}.examples button{flex:none}.foot{margin-top:14px}
+  .app{display:flex;flex-direction:column;padding-top:22px}.side{display:contents}.pick{align-self:flex-start}.examples{margin-bottom:4px}main{order:1;padding:20px 0 24px}.foot{order:2;margin:0 0 28px}}
+@media(max-width:560px){.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 12px}.cap{grid-template-columns:minmax(0,1fr)}.cap .btn{height:44px}.fam{grid-template-columns:minmax(0,1fr)}.chip{height:40px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<link rel="stylesheet" href="sistema.css"></head><body>
+<div class="app">
+  <header class="side">
+    <h1>Mude um arquivo para o formato que você precisa</h1>
+    <p class="lead">Veja seu arquivo em cada formato primeiro e depois salve o que quiser.</p>
+    <button type="button" class="pick" id="choose">Escolher arquivos</button>
+    <input type="file" id="pick" multiple hidden>
+    <p class="or">Ou solte os arquivos em qualquer lugar da página. <button type="button" class="link" id="show-formats">Todos os tipos de arquivo</button></p>
+    <section id="open" hidden><h2>Abertos agora</h2><div id="files"></div><div class="batch" id="batch" hidden></div></section>
+    <h2>Experimente um exemplo</h2>
+    <div class="examples" id="examples"></div>
+    <div class="foot"><p><b>Nada é enviado.</b> A conversão roda neste navegador, então seus arquivos ficam neste aparelho.</p>
+      <p><button type="button" class="link" id="show-about">Sobre</button><button type="button" class="link" id="show-notices">Licenças</button></p></div>
+  </header>
+  <main id="main"></main>
+</div>
+<dialog id="formats" aria-labelledby="f-h"><div class="dh"><h2 id="f-h">Tipos de arquivo</h2><input type="search" id="q" placeholder="heic, Excel, vídeo" aria-label="Buscar um tipo de arquivo" autocomplete="off"><button type="button" class="x" data-close aria-label="Fechar">×</button></div><div class="db" id="f-list"></div></dialog>
+<dialog id="about" aria-labelledby="a-h"><div class="dh"><h2 id="a-h">Sobre</h2><button type="button" class="x" data-close aria-label="Fechar">×</button></div><div class="db">
+  <p><b>Nada é enviado.</b> Os conversores são baixados para esta aba e rodam aqui. A página não tem servidor para receber seu arquivo.</p>
+  <p><b>Alguns formatos levam dois passos.</b> Quando nenhum conversor vai direto de um formato para outro, dois são ligados por um formato em comum, por exemplo HEIC para PNG e depois para PDF.</p>
+  <p><b>Um segundo conversor entra em ação.</b> Se o primeiro não consegue ler um arquivo, a página tenta o próximo sozinha.</p>
+  <p><b>Alguns resultados vêm em um zip.</b> A página só entrega diretamente alguns tipos de arquivo. Todo o resto, e qualquer resultado com vários arquivos, é salvo dentro de um zip.</p>
+  <p id="credits"></p></div></dialog>
+<dialog id="notices" aria-labelledby="n-h"><div class="dh"><h2 id="n-h">Licenças e avisos de código aberto</h2><button type="button" class="btn" id="save-notices">Salvar avisos</button><button type="button" class="btn" id="save-scripts">Salvar scripts de montagem</button><button type="button" class="x" data-close aria-label="Fechar">×</button></div><pre class="db" id="n-text" tabindex="0"></pre></dialog>
+<div class="toast" id="toast" role="status" hidden></div>
+<div class="over" id="over" hidden>solte aqui</div>
+<script type="module" src="ui.js"></script>
+</body></html>

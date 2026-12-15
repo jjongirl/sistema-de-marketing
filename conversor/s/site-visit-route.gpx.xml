@@ -1,0 +1,270 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="GPSBabel - https://www.gpsbabel.org" xmlns="http://www.topografix.com/GPX/1/1">
+  <metadata>
+    <name>Kurierfahrt Berlin Mitte</name>
+    <time>2026-12-03T00:29:23.128Z</time>
+    <bounds minlat="52.516250000" minlon="13.377700000" maxlat="52.523000000" maxlon="13.429000000"/>
+  </metadata>
+  <wpt lat="52.516300000" lon="13.377700000">
+    <ele>34.000</ele>
+    <time>2026-05-12T07:30:00Z</time>
+    <name>Brandenburger Tor</name>
+    <cmt>Stopp 1 der Tour 0512-A</cmt>
+    <desc>Stopp 1 der Tour 0512-A</desc>
+    <sym>Flag, Blue</sym>
+  </wpt>
+  <wpt lat="52.517000000" lon="13.388900000">
+    <ele>35.500</ele>
+    <time>2026-05-12T07:39:00Z</time>
+    <name>Kunde Friedrichstraße 112</name>
+    <cmt>Stopp 2 der Tour 0512-A</cmt>
+    <desc>Stopp 2 der Tour 0512-A</desc>
+    <sym>Flag, Blue</sym>
+  </wpt>
+  <wpt lat="52.519000000" lon="13.401300000">
+    <ele>37.000</ele>
+    <time>2026-05-12T07:48:00Z</time>
+    <name>Lager Museumsinsel</name>
+    <cmt>Stopp 3 der Tour 0512-A</cmt>
+    <desc>Stopp 3 der Tour 0512-A</desc>
+    <sym>Flag, Blue</sym>
+  </wpt>
+  <wpt lat="52.521900000" lon="13.413200000">
+    <ele>38.500</ele>
+    <time>2026-05-12T07:57:00Z</time>
+    <name>Übergabe Alexanderplatz</name>
+    <cmt>Stopp 4 der Tour 0512-A</cmt>
+    <desc>Stopp 4 der Tour 0512-A</desc>
+    <sym>Flag, Blue</sym>
+  </wpt>
+  <wpt lat="52.523000000" lon="13.429000000">
+    <ele>40.000</ele>
+    <time>2026-05-12T08:06:00Z</time>
+    <name>Depot Büschingstraße</name>
+    <cmt>Stopp 5 der Tour 0512-A</cmt>
+    <desc>Stopp 5 der Tour 0512-A</desc>
+    <sym>Flag, Blue</sym>
+  </wpt>
+  <rte>
+    <name>Geplante Tour 0512-A</name>
+    <rtept lat="52.516300000" lon="13.377700000">
+      <name>Brandenburger Tor</name>
+    </rtept>
+    <rtept lat="52.517000000" lon="13.388900000">
+      <name>Kunde Friedrichstraße 112</name>
+    </rtept>
+    <rtept lat="52.519000000" lon="13.401300000">
+      <name>Lager Museumsinsel</name>
+    </rtept>
+    <rtept lat="52.521900000" lon="13.413200000">
+      <name>Übergabe Alexanderplatz</name>
+    </rtept>
+    <rtept lat="52.523000000" lon="13.429000000">
+      <name>Depot Büschingstraße</name>
+    </rtept>
+  </rte>
+  <trk>
+    <name>Kurierfahrt 0512-A</name>
+    <desc>Lastenrad, 4 Zustellungen</desc>
+    <trkseg>
+      <trkpt lat="52.516300000" lon="13.377700000">
+        <ele>34.000</ele>
+        <time>2026-05-12T07:30:00Z</time>
+      </trkpt>
+      <trkpt lat="52.516632000" lon="13.378798000">
+        <ele>34.600</ele>
+        <time>2026-05-12T07:30:45Z</time>
+      </trkpt>
+      <trkpt lat="52.516758000" lon="13.379771000">
+        <ele>35.200</ele>
+        <time>2026-05-12T07:31:30Z</time>
+      </trkpt>
+      <trkpt lat="52.516625000" lon="13.380590000">
+        <ele>35.800</ele>
+        <time>2026-05-12T07:32:15Z</time>
+      </trkpt>
+      <trkpt lat="52.516378000" lon="13.381340000">
+        <ele>36.400</ele>
+        <time>2026-05-12T07:33:00Z</time>
+      </trkpt>
+      <trkpt lat="52.516250000" lon="13.382161000">
+        <ele>36.900</ele>
+        <time>2026-05-12T07:33:45Z</time>
+      </trkpt>
+      <trkpt lat="52.516380000" lon="13.383138000">
+        <ele>37.300</ele>
+        <time>2026-05-12T07:34:30Z</time>
+      </trkpt>
+      <trkpt lat="52.516714000" lon="13.384237000">
+        <ele>37.700</ele>
+        <time>2026-05-12T07:35:15Z</time>
+      </trkpt>
+      <trkpt lat="52.517044000" lon="13.385333000">
+        <ele>38.000</ele>
+        <time>2026-05-12T07:36:00Z</time>
+      </trkpt>
+      <trkpt lat="52.517164000" lon="13.386304000">
+        <ele>38.300</ele>
+        <time>2026-05-12T07:36:45Z</time>
+      </trkpt>
+      <trkpt lat="52.517028000" lon="13.387120000">
+        <ele>38.500</ele>
+        <time>2026-05-12T07:37:30Z</time>
+      </trkpt>
+      <trkpt lat="52.516782000" lon="13.387871000">
+        <ele>38.500</ele>
+        <time>2026-05-12T07:38:15Z</time>
+      </trkpt>
+      <trkpt lat="52.516657000" lon="13.388694000">
+        <ele>38.600</ele>
+        <time>2026-05-12T07:39:00Z</time>
+      </trkpt>
+      <trkpt lat="52.516900000" lon="13.389773000">
+        <ele>38.500</ele>
+        <time>2026-05-12T07:39:45Z</time>
+      </trkpt>
+      <trkpt lat="52.517345000" lon="13.390974000">
+        <ele>38.300</ele>
+        <time>2026-05-12T07:40:30Z</time>
+      </trkpt>
+      <trkpt lat="52.517781000" lon="13.392169000">
+        <ele>38.100</ele>
+        <time>2026-05-12T07:41:15Z</time>
+      </trkpt>
+      <trkpt lat="52.518005000" lon="13.393236000">
+        <ele>37.800</ele>
+        <time>2026-05-12T07:42:00Z</time>
+      </trkpt>
+      <trkpt lat="52.517972000" lon="13.394150000">
+        <ele>37.500</ele>
+        <time>2026-05-12T07:42:45Z</time>
+      </trkpt>
+      <trkpt lat="52.517835000" lon="13.395001000">
+        <ele>37.100</ele>
+        <time>2026-05-12T07:43:30Z</time>
+      </trkpt>
+      <trkpt lat="52.517822000" lon="13.395927000">
+        <ele>36.600</ele>
+        <time>2026-05-12T07:44:15Z</time>
+      </trkpt>
+      <trkpt lat="52.518070000" lon="13.397009000">
+        <ele>36.100</ele>
+        <time>2026-05-12T07:45:00Z</time>
+      </trkpt>
+      <trkpt lat="52.518518000" lon="13.398211000">
+        <ele>35.600</ele>
+        <time>2026-05-12T07:45:45Z</time>
+      </trkpt>
+      <trkpt lat="52.518951000" lon="13.399404000">
+        <ele>35.100</ele>
+        <time>2026-05-12T07:46:30Z</time>
+      </trkpt>
+      <trkpt lat="52.519170000" lon="13.400469000">
+        <ele>34.600</ele>
+        <time>2026-05-12T07:47:15Z</time>
+      </trkpt>
+      <trkpt lat="52.519133000" lon="13.401380000">
+        <ele>34.100</ele>
+        <time>2026-05-12T07:48:00Z</time>
+      </trkpt>
+    </trkseg>
+    <trkseg>
+      <trkpt lat="52.519071000" lon="13.402189000">
+        <ele>33.600</ele>
+        <time>2026-05-12T07:48:45Z</time>
+      </trkpt>
+      <trkpt lat="52.519138000" lon="13.403076000">
+        <ele>33.100</ele>
+        <time>2026-05-12T07:49:30Z</time>
+      </trkpt>
+      <trkpt lat="52.519466000" lon="13.404120000">
+        <ele>32.700</ele>
+        <time>2026-05-12T07:50:15Z</time>
+      </trkpt>
+      <trkpt lat="52.519990000" lon="13.405281000">
+        <ele>32.400</ele>
+        <time>2026-05-12T07:51:00Z</time>
+      </trkpt>
+      <trkpt lat="52.520496000" lon="13.406431000">
+        <ele>32.100</ele>
+        <time>2026-05-12T07:51:45Z</time>
+      </trkpt>
+      <trkpt lat="52.520785000" lon="13.407451000">
+        <ele>31.900</ele>
+        <time>2026-05-12T07:52:30Z</time>
+      </trkpt>
+      <trkpt lat="52.520820000" lon="13.408318000">
+        <ele>31.700</ele>
+        <time>2026-05-12T07:53:15Z</time>
+      </trkpt>
+      <trkpt lat="52.520758000" lon="13.409128000">
+        <ele>31.600</ele>
+        <time>2026-05-12T07:54:00Z</time>
+      </trkpt>
+      <trkpt lat="52.520829000" lon="13.410017000">
+        <ele>31.700</ele>
+        <time>2026-05-12T07:54:45Z</time>
+      </trkpt>
+      <trkpt lat="52.521162000" lon="13.411064000">
+        <ele>31.700</ele>
+        <time>2026-05-12T07:55:30Z</time>
+      </trkpt>
+      <trkpt lat="52.521688000" lon="13.412226000">
+        <ele>31.900</ele>
+        <time>2026-05-12T07:56:15Z</time>
+      </trkpt>
+      <trkpt lat="52.522191000" lon="13.413375000">
+        <ele>32.200</ele>
+        <time>2026-05-12T07:57:00Z</time>
+      </trkpt>
+      <trkpt lat="52.522325000" lon="13.414716000">
+        <ele>32.500</ele>
+        <time>2026-05-12T07:57:45Z</time>
+      </trkpt>
+      <trkpt lat="52.522206000" lon="13.415907000">
+        <ele>32.900</ele>
+        <time>2026-05-12T07:58:30Z</time>
+      </trkpt>
+      <trkpt lat="52.521994000" lon="13.417042000">
+        <ele>33.300</ele>
+        <time>2026-05-12T07:59:15Z</time>
+      </trkpt>
+      <trkpt lat="52.521920000" lon="13.418258000">
+        <ele>33.800</ele>
+        <time>2026-05-12T08:00:00Z</time>
+      </trkpt>
+      <trkpt lat="52.522107000" lon="13.419633000">
+        <ele>34.400</ele>
+        <time>2026-05-12T08:00:45Z</time>
+      </trkpt>
+      <trkpt lat="52.522485000" lon="13.421121000">
+        <ele>35.000</ele>
+        <time>2026-05-12T08:01:30Z</time>
+      </trkpt>
+      <trkpt lat="52.522836000" lon="13.422593000">
+        <ele>35.600</ele>
+        <time>2026-05-12T08:02:15Z</time>
+      </trkpt>
+      <trkpt lat="52.522964000" lon="13.423932000">
+        <ele>36.200</ele>
+        <time>2026-05-12T08:03:00Z</time>
+      </trkpt>
+      <trkpt lat="52.522842000" lon="13.425120000">
+        <ele>36.800</ele>
+        <time>2026-05-12T08:03:45Z</time>
+      </trkpt>
+      <trkpt lat="52.522631000" lon="13.426255000">
+        <ele>37.400</ele>
+        <time>2026-05-12T08:04:30Z</time>
+      </trkpt>
+      <trkpt lat="52.522561000" lon="13.427475000">
+        <ele>38.000</ele>
+        <time>2026-05-12T08:05:15Z</time>
+      </trkpt>
+      <trkpt lat="52.523000000" lon="13.429000000">
+        <ele>38.600</ele>
+        <time>2026-05-12T08:06:00Z</time>
+      </trkpt>
+    </trkseg>
+  </trk>
+</gpx>

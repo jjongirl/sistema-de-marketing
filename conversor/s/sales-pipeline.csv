@@ -1,0 +1,12 @@
+Deal ID,Account,Region,Owner,Stage,Amount,Probability,Close date,Notes
+D-1001,Northwind Traders,EMEA,Amélie Laurent,Negotiation,184500.00,0.70,2026-03-14,"Renewal, 3-year term"
+D-1002,Müller Maschinenbau GmbH,EMEA,Jonas Weber,Proposal,92750.50,0.45,2026-04-02,"Needs ""SSO"" add-on; legal review pending"
+D-1003,Contoso Ltd,AMER,Priya Natarajan,Qualified,48000.00,0.25,2026-05-20,
+D-1004,"Fabrikam, Inc.",AMER,Priya Natarajan,Closed Won,310000.00,1.00,2026-01-30,Signed PO 00412
+D-1005,Tokyo Denki 東京電機,APAC,Kenji Sato,Negotiation,127300.25,0.60,2026-03-28,Partner-led
+D-1006,Açaí Distribuição São Paulo,LATAM,Camila Rocha,Proposal,56400.00,0.40,2026-06-11,Pricing in BRL; 2 sites
+D-1007,Adventure Works,AMER,Marcus Lee,Closed Lost,75000.00,0.00,2026-02-09,Lost to incumbent
+D-1008,Wingtip Toys,EMEA,Amélie Laurent,Qualified,23900.00,0.20,2026-07-01,Pilot first
+D-1009,Litware Systems,APAC,Kenji Sato,Closed Won,99000.00,1.00,2026-02-17,
+D-1010,Proseware,LATAM,Camila Rocha,Negotiation,141250.75,0.65,2026-04-22,"Multi-line
+note: call CFO"
