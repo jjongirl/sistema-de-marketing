@@ -3685,6 +3685,7 @@ function initFirebaseListeners() {
         .map(d => { const x = d.data(); if(x && !x.id) x.id = d.id; return x; })
         .sort(porData);
       auditGuardar(colName, DB[colName]);
+      if (colName === 'approvals') apAplicarPublicas();   // respostas do cliente que chegaram antes das peças
       // Re-render página atual ao receber mudanças de outro usuário
       renderPage(currentPage);
       updateBadges();
@@ -5685,7 +5686,7 @@ function apPedidoOriginal(i){
   const c=(i.comments||[]).filter(c=>c.type==='revision'||c.type==='rejected').slice(-1)[0];
   return c&&c.text?c.text:'';
 }
-function buildAjusteFeitoEmailHTML(i,nota){
+function buildAjusteFeitoEmailHTML(i,nota,linkPublico){
   const f=apFmt(i), slides=apSlides(i);
   const emp=AP_EMPRESAS[i.category]||'Geral';
   const cor=i.category==='impresul'?'#1D1D1B':'#132957';
@@ -5724,43 +5725,66 @@ function buildAjusteFeitoEmailHTML(i,nota){
       ${i.url?`<p style="font-size:13px;margin:0 0 12px"><a href="${apEsc(i.url)}" style="color:#009FE3;font-weight:600">Abrir o material completo &rarr;</a></p>`:''}
       ${i.pdfUrl?`<p style="font-size:13px;margin:0 0 12px"><a href="${apEsc(i.pdfUrl)}" style="color:#009FE3;font-weight:600">Ver o PDF &rarr;</a></p>`:''}
       ${vid?`<p style="font-size:13px;margin:0 0 12px"><a href="${apEsc(vid.src)}" style="color:#009FE3;font-weight:600">Assistir ao vídeo &rarr;</a></p>`:''}
-      ${slides.length>1?`<p style="font-size:13px;margin:0 0 12px"><a href="${apEsc(sistema)}" style="color:#009FE3;font-weight:600">Ver os ${slides.length} slides &rarr;</a></p>`:''}
+      ${slides.length>1?`<p style="font-size:13px;margin:0 0 12px"><a href="${apEsc(linkPublico||sistema)}" style="color:#009FE3;font-weight:600">Ver os ${slides.length} slides &rarr;</a></p>`:''}
+      ${linkPublico ? `
+      <a href="${apEsc(linkPublico)}" style="display:block;text-align:center;background:linear-gradient(135deg,${cor},#009FE3);color:#fff;font-weight:700;font-size:15px;padding:15px;border-radius:8px;text-decoration:none;margin-top:8px">Ver a nova versão e responder &rarr;</a>
+      <p style="font-size:11px;color:#8b96b0;margin:14px 0 0;line-height:1.6">O botão abre a peça em tamanho real, onde você aprova ou pede um novo ajuste. Não precisa de senha nem de cadastro.</p>` : `
       <table style="width:100%;border-collapse:collapse;margin-top:8px"><tr>
         <td style="padding-right:6px;width:50%"><a href="${apLinkAcao(i,'aprovar')}" style="display:block;text-align:center;background:#22C55E;color:#fff;font-weight:700;font-size:14px;padding:13px;border-radius:8px;text-decoration:none">Aprovar</a></td>
         <td style="padding-left:6px;width:50%"><a href="${apLinkAcao(i,'ajustes')}" style="display:block;text-align:center;background:#F59E0B;color:#231F00;font-weight:700;font-size:14px;padding:13px;border-radius:8px;text-decoration:none">Pedir novo ajuste</a></td>
       </tr></table>
       <p style="font-size:11px;color:#8b96b0;margin:14px 0 0;line-height:1.6">Os botões abrem seu programa de e-mail com a resposta já escrita — é só enviar.
-      Se preferir, responda esta mensagem. <a href="${apEsc(sistema)}" style="color:#8b96b0">Ver no sistema</a>.</p>
+      Se preferir, responda esta mensagem. <a href="${apEsc(sistema)}" style="color:#8b96b0">Ver no sistema</a>.</p>`}
     </div>
     <div style="background:#f8f9ff;padding:14px 30px;font-size:11px;color:#8b96b0">Equipe de Marketing — Grupo Impresul</div>
   </div></body></html>`;
 }
 async function apAjusteFeito(id){
-  const i=DB.approvals.find(x=>x.id===id); if(!i) return;
-  let to=i.approverEmail;
+  let i=DB.approvals.find(x=>x.id===id); if(!i) return;
+  let to=i.approverEmail||'';
   if(!to){
-    to=(prompt('E-mail de quem pediu o ajuste:','')||'').trim();
-    if(!to) return;
-    i.approverEmail=to;
+    to=prompt('E-mail de quem pediu o ajuste (deixe em branco para só tirar do ajuste, sem avisar):','');
+    if(to===null) return;
+    to=to.trim();
   }
-  const nota=prompt(`Avisar ${to} que o ajuste foi feito.\n\nO que foi alterado? (opcional — deixe em branco para enviar só o aviso)`,'');
+  const nota=prompt(to?`Avisar ${to} que o ajuste foi feito.\n\nO que foi alterado? (opcional — deixe em branco para enviar só o aviso)`
+                      :'O que foi alterado? (opcional)','');
   if(nota===null) return;
   const texto=nota.trim();
+
+  // 1º tira do ajuste e grava. O e-mail vem depois: se ele falhar, a peça não volta.
+  const antes={status:i.status, email:i.approverEmail, sentAt:i.sentAt, lida:i.respostaLida};
+  const agora=new Date().toISOString();
+  i.status='pending';
+  i.approverEmail=to;
+  i.sentAt=agora;
+  i.respostaLida=agora;
+  i.comments=i.comments||[];
+  i.comments.push({author:authNome(),text:`Ajuste feito.${texto?` Alterações: ${texto}`:''}`,date:today(),type:'adjusted'});
+  const gravou=await firebaseCreate('approvals',i);
+  if(gravou===false){                    // fbSet já mostrou o motivo
+    i.status=antes.status; i.approverEmail=antes.email; i.sentAt=antes.sentAt; i.respostaLida=antes.lida;
+    i.comments.pop();
+    return;
+  }
+  vincSyncTarefa(i);
+  addActivity(`"${i.title}" — ajuste feito`,'approval');
+  const pintar=()=>{ renderApprovals(); if(apAtual===id) apPintarFolha(); };
+  pintar();
+
+  // 2º libera o link do cliente para uma nova resposta, já com a arte atual
+  const link=fdb?await apGerarLink(id,true):'';
+  if(!to){ showToast('Peça voltou para Pendente','success'); pintar(); return; }
+
+  // 3º avisa por e-mail
+  i=DB.approvals.find(x=>x.id===id)||i;
   const ok=await sendRealEmail({
     to,
     subject:`Ajuste feito: ${i.title} — ${AP_EMPRESAS[i.category]||'Geral'}`,
-    html:buildAjusteFeitoEmailHTML(i,texto)
+    html:buildAjusteFeitoEmailHTML(i,texto,link)
   });
-  if(!ok) return;
-  i.status='pending';
-  i.comments=i.comments||[];
-  i.comments.push({author:'Marketing',text:`Ajuste feito e reenviado para ${to}.${texto?` Alterações: ${texto}`:''}`,date:today(),type:'adjusted'});
-  i.sentAt=new Date().toISOString();
-  firebaseCreate('approvals',i);
-  vincSyncTarefa(i);
-  addActivity(`"${i.title}" — ajuste feito, aprovador avisado`,'approval');
-  renderApprovals();
-  if(apAtual===id) apPintarFolha();
+  if(!ok) showToast('A peça saiu do ajuste, mas o e-mail não foi enviado. Avise a pessoa por outro canal.','warning');
+  pintar();
 }
 
 async function apEnviarLote(){
@@ -7857,37 +7881,50 @@ async function apRevogarLink(id){
   apPintarFolha();
 }
 
-const AP_PUB_VISTOS=new Set();
+/* Cada resposta do cliente vale UMA vez. Sem essa marca na própria peça, a resposta
+   antiga ("pediu ajuste") era aplicada de novo a cada abertura do sistema e
+   desfazia o "Ajuste feito". */
+let AP_PUB_DOCS=[];
+function apRespostaJaAplicada(i,pub,novo){
+  if(i.respostaLida) return i.respostaLida>=pub.decididoEm;
+  // peças de antes desta marca: reenviada depois da resposta, ou resposta já registrada
+  if(i.sentAt && i.sentAt>pub.decididoEm) return true;
+  const texto=pub.comentarioCliente||AP_STATUS[novo].label;
+  return (i.comments||[]).some(c=>c.author==='Cliente (link)' && c.type===novo && c.text===texto
+    && (c.date||'')>=pub.decididoEm.slice(0,10));
+}
+function apAplicarPublicas(){
+  AP_PUB_DOCS.forEach(pub=>{
+    if(!pub || pub.status==='pendente' || !pub.decididoEm) return;
+    const i=DB.approvals.find(x=>x.id===pub.refId);
+    if(!i) return;                       // as peças ainda não chegaram: tenta de novo quando chegarem
+    const novo=AP_PUB_MAPA[pub.status];
+    if(!novo || apRespostaJaAplicada(i,pub,novo)) return;
+    i.respostaLida=pub.decididoEm;
+    if(i.status===novo){ firebaseUpdate('approvals',i.id,{respostaLida:pub.decididoEm}); return; }
+    i.status=novo;
+    i.comments=i.comments||[];
+    i.comments.push({
+      author:'Cliente (link)',
+      text:pub.comentarioCliente||AP_STATUS[novo].label,
+      date:today(), type:novo
+    });
+    AUDIT_ATOR='Cliente (link público)';
+    firebaseCreate('approvals',i);
+    vincSyncTarefa(i);
+    AUDIT_ATOR=null;
+    addActivity('"'+i.title+'" — '+AP_STATUS[novo].label+' pelo cliente','approval');
+    showToast('Cliente respondeu: '+i.title+' — '+AP_STATUS[novo].label,
+              novo==='approved'?'success':'warning');
+    renderApprovals();
+    if(apAtual===i.id) apPintarFolha();
+  });
+}
 function apEscutarPublicas(){
   if(!fdb) return;
   fdb.collection(AP_PUB_COL).onSnapshot(snap=>{
-    snap.docs.forEach(d=>{
-      const pub=d.data();
-      if(!pub || pub.status==='pendente' || !pub.decididoEm) return;
-      const chave=pub.token+'|'+pub.decididoEm;
-      if(AP_PUB_VISTOS.has(chave)) return;
-      AP_PUB_VISTOS.add(chave);
-      const i=DB.approvals.find(x=>x.id===pub.refId);
-      if(!i) return;
-      const novo=AP_PUB_MAPA[pub.status];
-      if(!novo || i.status===novo) return;
-      i.status=novo;
-      i.comments=i.comments||[];
-      i.comments.push({
-        author:'Cliente (link)',
-        text:pub.comentarioCliente||AP_STATUS[novo].label,
-        date:today(), type:novo
-      });
-      AUDIT_ATOR='Cliente (link público)';
-      firebaseCreate('approvals',i);
-      vincSyncTarefa(i);
-      AUDIT_ATOR=null;
-      addActivity('"'+i.title+'" — '+AP_STATUS[novo].label+' pelo cliente','approval');
-      showToast('Cliente respondeu: '+i.title+' — '+AP_STATUS[novo].label,
-                novo==='approved'?'success':'warning');
-      renderApprovals();
-      if(apAtual===i.id) apPintarFolha();
-    });
+    AP_PUB_DOCS=snap.docs.map(d=>d.data());
+    apAplicarPublicas();
   }, err=>console.warn('[aprovacoes publicas]', err.message));
 }
 
